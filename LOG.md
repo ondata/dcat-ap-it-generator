@@ -1,5 +1,10 @@
 # LOG
 
+## 2026-12-29
+
+- Dipendenze: `typer[all]` → `typer`, l'extra `all` non esiste più e generava un warning in installazione (PR #8, Yuriy Tumanov; chiude la issue #6). Uscirà con la prossima release
+- Docs: allineato `docs/spec.md`, creato `docs/future-ideas.md`
+
 ## 2026-08-05
 
 - CI: addetto workflow GitHub Actions (`uv sync --group dev --locked` → pytest → ruff) su PR e push a main

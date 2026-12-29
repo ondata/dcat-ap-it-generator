@@ -22,7 +22,7 @@ Portale CKAN API  →  dcat-ap-it generate  →  catalog.ttl  →  harvesting na
 - `requests` — chiamate HTTP alle API CKAN
 - `rdflib` — costruzione e serializzazione del grafo RDF
 - `PyYAML` — lettura configurazione
-- `typer[all]` — CLI con opzioni tipizzate
+- `typer` — CLI con opzioni tipizzate
 - `rich` — output colorato e progress bar
 - `questionary` — prompt interattivi (comando `configure`)
 - `pyfiglet` — banner ASCII con `--verbose`
