@@ -4,6 +4,8 @@
 
 - Dipendenze: `typer[all]` → `typer`, l'extra `all` non esiste più e generava un warning in installazione (PR #8, Yuriy Tumanov; chiude la issue #6). Uscirà con la prossima release
 - Docs: allineato `docs/spec.md`, creato `docs/future-ideas.md`
+- Agenti: aggiunti `AGENTS.md`, skill `/release` e hook che lancia `ruff check` dopo ogni modifica ai file Python
+- Docs: `docs/release.md` usa `uv version`, che aggiorna anche `uv.lock` (non allineato nella 0.1.9, CI fallita)
 
 ## 2026-08-05
 

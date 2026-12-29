@@ -6,35 +6,40 @@ Procedura per pubblicare una nuova versione su GitHub e PyPI.
 
 **1. Bump versione**
 
-Aggiornare il campo `version` in `pyproject.toml`:
-
-```toml
-version = "X.Y.Z"
+```bash
+uv version X.Y.Z
 ```
+
+Aggiorna insieme `pyproject.toml` e `uv.lock`. Se si modifica `pyproject.toml` a mano, eseguire poi `uv lock`: la CI usa `uv sync --locked` e fallisce se il lock non è allineato.
 
 **2. Aggiornare LOG.md**
 
 Aggiungere una sezione con la data corrente e i cambiamenti principali.
 
-**3. Commit**
+**3. Verifica e build**
 
 ```bash
-git add pyproject.toml LOG.md <altri file modificati>
-git commit -m "feat/fix/...: descrizione, bump vX.Y.Z"
-```
-
-**4. Build**
-
-```bash
+uv sync --group dev --locked
+uv run pytest
+uv run ruff check .
 uv build
 ```
 
 Produce `dist/dcat_ap_it_generator-X.Y.Z-py3-none-any.whl` e `dist/dcat_ap_it_generator-X.Y.Z.tar.gz`.
 
-**5. Tag e push**
+**4. Commit e push**
 
 ```bash
+git add pyproject.toml uv.lock LOG.md <altri file modificati>
+git commit -m "feat/fix/...: descrizione, bump vX.Y.Z"
 git push
+```
+
+Aspettare che la CI su `main` sia verde prima di proseguire.
+
+**5. Tag**
+
+```bash
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
