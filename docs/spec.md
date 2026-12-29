@@ -165,7 +165,7 @@ output:
 | `description` | `dct:description` | |
 | `url` | `dcat:downloadURL` + `dcat:accessURL` | `accessURL` obbligatoria: fallback pagina resource |
 | `format` | `dct:format` | URI EU file-type |
-| `size` | `dcat:byteSize` | |
+| `size` | `dcat:byteSize` | `xsd:nonNegativeInteger` |
 | `created` | `dct:issued` | |
 | `last_modified` | `dct:modified` | |
 | `license` | `dct:license` | |

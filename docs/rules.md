@@ -16,11 +16,11 @@ I file sono query SPARQL (`.rq`) in formato `SELECT`. Ogni query individua le vi
 
 Esistono quattro categorie di file, distinguibili dal suffisso:
 
-### `rule-N.rq` — regole originali attive (73 file)
+### `rule-N.rq` — regole originali attive (71 file)
 
 Regole prelevate da `daf-semantic-validator` che corrispondono a vincoli definiti nell'OWL DCAT-AP IT.
 
-### `rule-N.new.rq` — regole corrette (13 file)
+### `rule-N.new.rq` — regole corrette (15 file)
 
 Versioni sostitutive di regole originali che contenevano errori o logica incompleta. Il suffisso `.new` indica che la regola originale è stata sostituita da questa versione corretta.
 
@@ -40,7 +40,7 @@ Le righe commentate nei file mostrano la versione originale. Esempio in `rule-2.
 BIND (concat("The agent  ",IF(isBlank(?s),"@blank_node",str(?s))," does not have a dct:identifier property.") AS ?Message).
 ```
 
-Questo pattern si ripete in 11 delle 13 regole modificate (`rule-2`, `rule-3`, `rule-21`, `rule-31`, `rule-44`, `rule-52`, `rule-53`, `rule-66`, `rule-83`, `rule-86`).
+Questo pattern si ripete in 11 delle 15 regole modificate (`rule-2`, `rule-3`, `rule-21`, `rule-31`, `rule-44`, `rule-52`, `rule-53`, `rule-66`, `rule-83`, `rule-86`).
 
 **2. Correzione del tipo RDF atteso**
 
@@ -51,6 +51,8 @@ FILTER(!EXISTS {?o a dcatapit:Organization}).
 ```
 
 `rule-163.new.rq` corregge la logica per verificare l'esistenza di almeno una `dcatapit:Distribution` nel grafo: la versione originale produceva risultati errati in presenza di grafi vuoti.
+
+`rule-89.new.rq` e `rule-158.new.rq` correggono la proprietà controllata: le versioni originali cercavano `dct:byteSize`, che non esiste, e quindi non segnalavano mai nulla. Ora controllano `dcat:byteSize`. La 89 accetta sia `xsd:decimal`, previsto dall'OWL DCAT-AP IT, sia il suo sottotipo `xsd:nonNegativeInteger`, richiesto da DCAT-AP 3.0.1.
 
 ### `rule-N.added.rq` — regole aggiunte (36 file)
 
@@ -142,8 +144,8 @@ L'ordinamento numerico garantisce un output riproducibile. Non esiste distinzion
 
 | Tipo | Conteggio | Stato |
 |------|-----------|-------|
-| `rule-N.rq` | 73 | Attive — originali da `daf-semantic-validator`, conformi all'OWL |
-| `rule-N.new.rq` | 13 | Attive — correzioni di regole originali |
+| `rule-N.rq` | 71 | Attive — originali da `daf-semantic-validator`, conformi all'OWL |
+| `rule-N.new.rq` | 15 | Attive — correzioni di regole originali |
 | `rule-N.added.rq` | 36 | Attive — regole nuove da OWL |
 | `rule-N.rq.suspended` | 32 | Sospese — proprietà non presenti nell'OWL |
 | **Attive totali** | **122** | |

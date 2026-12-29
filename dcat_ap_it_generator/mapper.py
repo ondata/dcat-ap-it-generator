@@ -316,7 +316,7 @@ def map_distribution(resource: dict, dataset_uri: URIRef, graph: Graph) -> URIRe
     size = resource.get("size")
     if size:
         try:
-            graph.add((dist_uri, DCAT.byteSize, Literal(int(size), datatype=XSD.decimal)))
+            graph.add((dist_uri, DCAT.byteSize, Literal(int(size), datatype=XSD.nonNegativeInteger)))
         except (ValueError, TypeError):
             pass
 
