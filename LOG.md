@@ -8,6 +8,8 @@
 - Docs: `docs/release.md` usa `uv version`, che aggiorna anche `uv.lock` (non allineato nella 0.1.9, CI fallita)
 - Bump v0.1.10
 - Packaging (dopo la 0.1.10): licenza in formato PEP 639 con `LICENSE` incluso nel pacchetto, limite di `uv_build` portato a `<0.14.0`; spariti i due avvisi di build
+- Fix: `dcat:byteSize` ora è `xsd:nonNegativeInteger`, come richiede DCAT-AP 3.0.1 (era `xsd:decimal`)
+- Fix: le regole 89 e 158 cercavano `dct:byteSize`, inesistente, e non scattavano mai; ora controllano `dcat:byteSize` (issue #9)
 
 ## 2026-08-05
 

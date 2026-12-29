@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from rdflib import Graph, URIRef
-from rdflib.namespace import RDF
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import RDF, XSD
 
 from dcat_ap_it_generator.mapper import (
     build_catalog,
@@ -1011,3 +1011,17 @@ def test_distribution_access_url_present_even_without_package_id():
     access = list(g.objects(URIRef(f"{BASE_URL}/resource/res-1"), DCAT.accessURL))
     assert access == [URIRef(f"{BASE_URL}/dataset/ds-1")]
     g.serialize(format="turtle")
+
+
+# --- dcat:byteSize ---
+
+def test_byte_size_is_non_negative_integer():
+    dataset = {
+        "id": "ds-size",
+        "title": "Dataset con dimensione",
+        "resources": [{"id": "res-size", "url": "https://example.org/f.csv", "format": "CSV", "size": 4941}],
+    }
+    g = Graph()
+    map_dataset(dataset, BASE_URL, g)
+    sizes = list(g.objects(None, DCAT.byteSize))
+    assert sizes == [Literal(4941, datatype=XSD.nonNegativeInteger)]

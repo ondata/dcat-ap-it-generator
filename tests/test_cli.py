@@ -290,3 +290,36 @@ def test_serialize_atomic_uses_unique_temp_names(tmp_path):
     assert len(set(seen)) == 2, "il path temporaneo non deve essere deterministico"
     assert all(Path(d).parent == tmp_path for d in seen), "temporaneo nella stessa directory"
     assert oct(output.stat().st_mode)[-3:] == "644"
+
+
+# --- regole 89 e 158: dcat:byteSize ---
+
+def _byte_size_violations(sizes: str) -> list[int]:
+    """ID delle regole 89 e 158 violate da una distribuzione con i byteSize indicati."""
+    from rdflib import Graph
+
+    import dcat_ap_it_generator
+
+    g = Graph().parse(format="turtle", data=f"""
+        @prefix dcat: <http://www.w3.org/ns/dcat#> .
+        @prefix dcatapit: <http://dati.gov.it/onto/dcatapit#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        <https://example.org/d> a dcatapit:Distribution ; dcat:byteSize {sizes} .
+    """)
+    rules = Path(dcat_ap_it_generator.__file__).parent / "rules"
+    files = [f for n in (89, 158) for f in rules.glob(f"rule-{n}.*rq")]
+    assert len(files) == 2
+    return [int(row.Rule_ID) for f in files for row in g.query(f.read_text())]
+
+
+def test_byte_size_rules_accept_valid_types():
+    assert _byte_size_violations('"10"^^xsd:nonNegativeInteger') == []
+    assert _byte_size_violations('"10"^^xsd:decimal') == []
+
+
+def test_byte_size_rule_89_wrong_type():
+    assert _byte_size_violations('"10 KB"') == [89]
+
+
+def test_byte_size_rule_158_multiple_values():
+    assert _byte_size_violations('"10"^^xsd:decimal, "20"^^xsd:decimal') == [158]
