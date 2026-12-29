@@ -7,6 +7,7 @@
 - Agenti: aggiunti `AGENTS.md`, skill `/release` e hook che lancia `ruff check` dopo ogni modifica ai file Python
 - Docs: `docs/release.md` usa `uv version`, che aggiorna anche `uv.lock` (non allineato nella 0.1.9, CI fallita)
 - Bump v0.1.10
+- Packaging (dopo la 0.1.10): licenza in formato PEP 639 con `LICENSE` incluso nel pacchetto, limite di `uv_build` portato a `<0.14.0`; spariti i due avvisi di build
 
 ## 2026-08-05
 
